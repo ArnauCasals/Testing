@@ -2,6 +2,7 @@ package library;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Collections;
 
 public class Library {
 
@@ -16,5 +17,22 @@ public class Library {
     }
     public void addBook(String title) {
         books.add(title);
+    }
+    public String getBook(int position) {
+        return books.get(position);
+    }
+    public void addBook(int position, String title) {
+        books.add(position, title);
+    }
+    public void removeBook(String title) {
+        books.remove(title);
+    }
+    public List<String> getSortedBooks() {
+
+        List<String> sortedBooks = new ArrayList<>(books);
+
+        Collections.sort(sortedBooks);
+
+        return sortedBooks;
     }
 }
