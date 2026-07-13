@@ -3,6 +3,7 @@ package library;
 import org.junit.jupiter.api.Test;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 class LibraryTest {
 
@@ -113,5 +114,73 @@ class LibraryTest {
 
         assertThat(library.getBooks()).hasSize(1);
     }
+    @Test
+    void shouldNotAllowDuplicateBookTitlesWhenAddingAtPosition() {
 
+        Library library = new Library();
+
+        library.addBook("Harry Potter");
+        library.addBook(0, "Harry Potter");
+
+        assertThat(library.getBooks())
+                .containsExactly("Harry Potter");
+    }
+    @Test
+    void shouldThrowExceptionWhenGettingBookWithNegativePosition() {
+
+        Library library = new Library();
+
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> library.getBook(-1));
+    }
+    @Test
+    void shouldThrowExceptionWhenGettingBookWithPositionOutOfBounds() {
+
+        Library library = new Library();
+
+        library.addBook("Harry Potter");
+
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> library.getBook(5));
+    }
+    @Test
+    void shouldThrowExceptionWhenAddingBookAtNegativePosition() {
+
+        Library library = new Library();
+
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> library.addBook(-1, "Harry Potter"));
+    }
+    @Test
+    void shouldThrowExceptionWhenAddingBookAtPositionOutOfBounds() {
+
+        Library library = new Library();
+
+        assertThrows(IndexOutOfBoundsException.class,
+                () -> library.addBook(3, "Harry Potter"));
+    }
+    @Test
+    void shouldThrowExceptionWhenBookTitleIsNull() {
+
+        Library library = new Library();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> library.addBook(null));
+    }
+    @Test
+    void shouldThrowExceptionWhenBookTitleIsEmpty() {
+
+        Library library = new Library();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> library.addBook(""));
+    }
+    @Test
+    void shouldThrowExceptionWhenBookTitleContainsOnlySpaces() {
+
+        Library library = new Library();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> library.addBook("   "));
+    }
 }

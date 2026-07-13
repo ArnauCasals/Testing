@@ -39,4 +39,13 @@ class CalculateDniTest {
             calculateDni.calculateLetter(-1);
         });
     }
+    @Test
+    void shouldThrowExceptionWhenDniIsTooLarge() {
+
+        CalculateDni calculateDni = new CalculateDni();
+
+        assertThrows(IllegalArgumentException.class, () -> {
+            calculateDni.calculateLetter(100000000);
+        });
+    }
 }
