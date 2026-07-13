@@ -16,7 +16,9 @@ public class Library {
         return books;
     }
     public void addBook(String title) {
-        books.add(title);
+        if (!books.contains(title)) {
+            books.add(title);
+        }
     }
     public String getBook(int position) {
         return books.get(position);

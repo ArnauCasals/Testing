@@ -103,4 +103,15 @@ class LibraryTest {
                         "Harry Potter",
                         "1984");
     }
+    @Test
+    void shouldNotAllowDuplicateBookTitles() {
+
+        Library library = new Library();
+
+        library.addBook("Harry Potter");
+        library.addBook("Harry Potter");
+
+        assertThat(library.getBooks()).hasSize(1);
+    }
+
 }
